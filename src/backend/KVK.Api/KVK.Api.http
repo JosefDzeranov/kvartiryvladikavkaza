@@ -1,0 +1,43 @@
+﻿@host = http://localhost:5000
+
+### Health
+GET {{host}}/health
+
+### Login (default admin)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@kvk.local",
+  "password": "Admin123!"
+}
+
+### Refresh token
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "PUT_REFRESH_TOKEN_HERE"
+}
+
+### Logout
+POST {{host}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "PUT_REFRESH_TOKEN_HERE"
+}
+
+### Catalog
+GET {{host}}/api/catalog/properties
+
+### Create lead from instagram webhook
+POST {{host}}/api/integrations/instagram/webhook
+Content-Type: application/json
+
+{
+  "contactName": "Иван",
+  "phone": "+79991234567",
+  "instagramUsername": "@example",
+  "message": "Ищем 2-комнатную квартиру"
+}
